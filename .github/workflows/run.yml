@@ -1,0 +1,27 @@
+name: Daily TLE Tracker
+
+on:
+  schedule:
+    - cron: "0 12 * * *"   # Runs every day at 12:00 UTC
+  workflow_dispatch:
+
+jobs:
+  run-script:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v3
+
+      - name: Setup Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: "3.10"
+
+      - name: Install libraries
+        run: |
+          pip install requests sgp4 skyfield pandas matplotlib jupyter
+
+      - name: Run your notebook
+        run: |
+          jupyter nbconvert --to notebook --execute tle_tracker.ipynb
